@@ -1,0 +1,6 @@
+data/
+letsencrypt/
+.env
+*.log
+*.pem
+*.key

@@ -1,0 +1,32 @@
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: npm
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "81:81"
+      - "443:443"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy-net
+
+  site1_simple:
+    image: yeasy/simple-web:latest
+    container_name: site1_simple
+    restart: unless-stopped
+    networks:
+      - proxy-net
+
+  site2_simple:
+    image: bsord/tetris:latest
+    container_name: site2_simple
+    restart: unless-stopped
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    driver: bridge
